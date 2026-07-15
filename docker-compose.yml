@@ -1,0 +1,27 @@
+version: "3.8"
+
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Containerfile.dev
+    ports:
+      - "3001:3001"
+    environment:
+      - NODE_ENV=development
+    volumes:
+      - ./backend:/app/backend
+      - ./frontend:/app/frontend
+    command: bash -c "cd backend && node server.js"
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Containerfile.dev
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app/frontend
+    command: bash -c "cd frontend && npm run dev -- --host"
+    depends_on:
+      - backend
